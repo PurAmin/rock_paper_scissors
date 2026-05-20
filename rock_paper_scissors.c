@@ -7,7 +7,7 @@
 
 int get_user_choice() ;
 int get_computer_choice() ;
-void print_each_option(int choice , int computer) ;
+void print_each_option(int UserChoice , int ComputerChoice) ;
 void play_full_round() ;
 
 int main(){
@@ -41,54 +41,48 @@ int main(){
     return 0 ;
 }
 int get_user_choice(){
-    printf("\nChoose an option :\n") ;
-    printf("1 - Rock\n") ;
-    printf("2 - Paper\n") ;
-    printf("3 - Scissors\n") ;
+    int choice = 0 ;
 
-    while(true){ 
-        int choice = 0 ; 
-        char term = '\0' ;
+    do{
+        while(getchar() != '\n') ;
+        printf("\nChoose an option :\n") ;
+        printf("1 - Rock\n") ;
+        printf("2 - Paper\n") ;
+        printf("3 - Scissors\n") ;
         printf("Enter your choice :") ;
-        if (scanf("%d%c", &choice,&term) != 2 || term != '\n' ){
-            printf("Invalid input , enter a number 🚫\n") ;
-            while(getchar() != '\n') ;
-        } 
-        else {
-            if(choice >3 || choice <1) {
-                printf("Invalid input ,out of range 🚫\n") ;
-            }
-            else {
-                return choice ;
-            }
-        }
-    }
+        scanf("%d", &choice) ;
+    }while(choice >3 || choice <1);
+
+    return choice ;
 }
 
 int get_computer_choice(){
     return (rand() % 3 ) + 1 ;
 }
 
-void print_each_option(int choice , int computer){
-    if(choice == 1 ){
-        printf("You choose : Rock \n") ;
+void print_each_option(int UserChoice , int ComputerChoice){
+    switch(UserChoice){
+        case 1 :
+            printf("You choose : Rock \n") ;
+            break;
+        case 2 :
+            printf("You choose : Paper \n") ;
+            break;
+        case 3 :
+            printf("You choose : Scissors \n") ;
+            break;
     }
-    else if(choice == 2 ){
-        printf("You choose : Paper \n") ;
+    switch(ComputerChoice){
+        case 1 :
+            printf("The computer choose : Rock \n") ;
+            break;
+        case 2 :
+            printf("The computer choose : Paper \n") ;
+            break;
+        case 3 :
+            printf("The computer choose : Scissors \n") ;
+            break;
     }
-    else{
-        printf("You choose : Scissors \n") ;
-    }
-
-    if(computer == 1 ){
-        printf("The computer choose : Rock \n") ;
-    }
-    else if(computer == 2 ){
-        printf("The computer choose : Paper \n") ;
-    }
-    else{
-        printf("The computer choose : Scissors \n") ;
-    } 
 }
 void play_full_round(){
     int rounds = 5 ;
@@ -109,15 +103,9 @@ void play_full_round(){
             printf("It's a draw 🤝 \n") ;
             draws++ ;
         }
-        else if (choice == 1 && computer == 3 ){
-            printf("You won 🥳✅ \n") ;
-            wins++ ;
-        }
-        else if (choice == 2 && computer == 1 ){
-            printf("You won 🥳✅ \n") ;
-            wins++ ;
-        }
-        else if (choice == 3 && computer == 2 ){
+        else if ((choice == 1 && computer == 3 ) ||
+                 (choice == 2 && computer == 1 ) ||
+                 (choice == 2 && computer == 1 ) ){
             printf("You won 🥳✅ \n") ;
             wins++ ;
         }
@@ -136,7 +124,6 @@ void play_full_round(){
     else if(wins < losses ){
         printf("The winner in this round is the computer 😢 \n") ;
     }
-
     else{
         printf("Its a draw ❗️❗️\n") ;
     }
